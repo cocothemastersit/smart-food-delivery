@@ -1,0 +1,23 @@
+name: Bug report
+ description: Report a reproducible problem
+ title: "bug: "
+ labels: [bug]
+ body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the behavior and the behavior you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Use synthetic data only. Never include real addresses, personal data, or credentials.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Commit or version
