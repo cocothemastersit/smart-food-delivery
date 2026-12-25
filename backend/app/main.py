@@ -1,9 +1,8 @@
-from fastapi import FastAPI
-
 from app.api.routes.health import router as health_router
 from app.api.routes.orders import router as orders_router
 from app.repositories.order_repository import InMemoryOrderRepository
 from app.services.order_service import OrderService
+from fastapi import FastAPI
 
 
 def create_app(order_service: OrderService | None = None) -> FastAPI:

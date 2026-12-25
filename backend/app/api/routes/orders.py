@@ -1,7 +1,6 @@
-from fastapi import APIRouter, HTTPException, Request, status
-
 from app.models.order import Order, OrderCreate, TrackingUpdate
 from app.services.order_service import InvalidStatusTransition, OrderNotFound
+from fastapi import APIRouter, HTTPException, Request, status
 
 router = APIRouter(prefix="/orders", tags=["orders"])
 

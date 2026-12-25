@@ -35,11 +35,14 @@ class OrderService:
 
     def update_tracking(self, order_id: str, update: TrackingUpdate) -> Order:
         order = self.get_order(order_id)
-        if update.status is not None and update.status != order.status:
-            if update.status not in _ALLOWED_TRANSITIONS[order.status]:
-                raise InvalidStatusTransition(
-                    f"Cannot transition order from '{order.status}' to '{update.status}'"
-                )
+        if (
+            update.status is not None
+            and update.status != order.status
+            and update.status not in _ALLOWED_TRANSITIONS[order.status]
+        ):
+            raise InvalidStatusTransition(
+                f"Cannot transition order from '{order.status}' to '{update.status}'"
+            )
         updated = order.model_copy(
             update={
                 "status": update.status if update.status is not None else order.status,

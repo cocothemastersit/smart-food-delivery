@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from enum import StrEnum
 from uuid import uuid4
 
@@ -34,6 +34,6 @@ class Order(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid4()))
     restaurant_id: str
     status: OrderStatus = OrderStatus.RECEIVED
-    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
     courier_location: Coordinates | None = None
     estimated_delivery_minutes: int | None = None
