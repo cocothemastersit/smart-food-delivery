@@ -1,8 +1,8 @@
 name: Feature request
 description: Suggest an improvement
- title: "feature: "
- labels: [enhancement]
- body:
+title: "feature: "
+labels: [enhancement]
+body:
   - type: textarea
     id: problem
     attributes:

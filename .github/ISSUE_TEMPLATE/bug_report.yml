@@ -1,8 +1,8 @@
 name: Bug report
- description: Report a reproducible problem
- title: "bug: "
- labels: [bug]
- body:
+description: Report a reproducible problem
+title: "bug: "
+labels: [bug]
+body:
   - type: textarea
     id: summary
     attributes:
